@@ -8,16 +8,21 @@
 
 #include "base/Log.h"
 
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
-#include <ExDisp.h>
-#include <KnownFolders.h>
-#include <ObjIdl.h>
+#include <ObjBase.h>
 #include <Ole2.h>
-#include <ShObjIdl.h>
+#include <OleAuto.h>
+#include <ObjIdl.h>
 #include <Shellapi.h>
 #include <ShlGuid.h>
+#include <ShObjIdl.h>
 #include <ShlObj.h>
+#include <KnownFolders.h>
+#include <ExDisp.h>
 
 #include <QDir>
 

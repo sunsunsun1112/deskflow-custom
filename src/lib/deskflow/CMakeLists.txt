@@ -106,7 +106,7 @@ target_link_libraries(${lib_name}
 )
 
 if(WIN32)
-  target_link_libraries(${lib_name} PRIVATE ole32 oleaut32 shell32 gdi32)
+  target_link_libraries(${lib_name} PRIVATE ole32 oleaut32 shell32 gdi32 uuid)
 endif()
 
 if(UNIX AND NOT APPLE)
