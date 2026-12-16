@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
 
+#include "base/Log.h"
 #include "deskflow/filetransfer/FileTransferService.h"
 #include "deskflow/filetransfer/FileTransferTypes.h"
 
@@ -22,12 +23,21 @@ class FileTransferTests : public QObject
   Q_OBJECT
 
 private Q_SLOTS:
+  void initTestCase();
   void sanitizeRelativePathAcceptsSafePaths();
   void sanitizeRelativePathRejectsUnsafePaths();
   void fileOfferJsonRoundTripLargeSizes();
   void progressIpcPayloadHasNoDelimiters();
   void endToEndDirectoryTransfer();
+
+private:
+  Log m_log;
 };
+
+void FileTransferTests::initTestCase()
+{
+  m_log.setFilter(LogLevel::Level::Info);
+}
 
 void FileTransferTests::sanitizeRelativePathAcceptsSafePaths()
 {

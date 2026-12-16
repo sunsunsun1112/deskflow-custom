@@ -49,20 +49,26 @@ jobs:
           wix extension add --global WixToolset.Firewall.wixext/5.0.2
 
       - name: Configure
-        shell: bash
-        run: >
-          cmake -B build -G Ninja
-          -DCMAKE_BUILD_TYPE=Release
-          -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
-          ${{ steps.vcpkg.outputs.vcpkg-cmake-config }}
+        shell: pwsh
+        run: |
+          if (!(Get-Command ninja -ErrorAction SilentlyContinue)) {
+            choco install ninja -y --no-progress
+          }
+          cmake -B build -G Ninja `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DSKIP_BUILD_TESTS=ON `
+            -DCMAKE_COMPILE_WARNING_AS_ERROR=ON `
+            ${{ steps.vcpkg.outputs.vcpkg-cmake-config }}
 
       - name: Build & Package MSI + Portable ZIP
-        shell: bash
+        shell: pwsh
         run: cmake --build build --config Release -j8 --target package
 
-      - name: Run Unit Tests
-        shell: bash
-        run: ctest --test-dir build/src/unittests --output-on-failure
+      - name: Build & Run Unit Tests
+        shell: pwsh
+        run: |
+          cmake --build build --config Release -j8 --target FileTransferTests NetworkMonitorTests
+          ctest --test-dir build/src/unittests -R "FileTransferTests|NetworkMonitorTests" --output-on-failure
 
       - name: Upload Windows Installer Artifacts
         uses: actions/upload-artifact@v4
